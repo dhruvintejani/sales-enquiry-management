@@ -1,14 +1,6 @@
 # Sales & Enquiry Management
 
-A responsive, frontend-only sales workspace for an industrial pump and equipment business.
-
-## Stack
-- React + TypeScript + Vite
-- Tailwind CSS
-- React Router
-- Framer Motion
-- Recharts
-- Lucide React
+A responsive sales workspace designed around the enquiry-to-opportunity workflow for an industrial pumps and equipment business.
 
 ## Run locally
 ```bash
@@ -18,15 +10,18 @@ npm run dev
 
 Create a production build with `npm run build`.
 
-## Included workflows
-- Dashboard with shared enquiry metrics and activity charts
-- Enquiry listing, search, status/owner/priority/date filters, sorting and pagination
-- Create and edit enquiry drawer, detailed enquiry view and stage updates
-- Customer directory derived from enquiry records
-- Kanban sales pipeline with stage updates
-- Follow-up scheduling, completion and deletion
-- Sales team workload summary
-- Reports and settings
-- Browser localStorage persistence
+## Current modules
+- **Dashboard** — enquiry totals, active opportunities, pending follow-ups, won value and activity charts.
+- **Enquiries** — create, edit, view and delete enquiries; search, stage/owner/priority/date filters, sorting and pagination.
+- **Customers** — customer directory derived from enquiry records.
+- **Sales pipeline** — visual opportunity stages with quick stage updates.
+- **Follow-ups** — schedule, assign, edit, reschedule, complete and delete follow-up activities; overdue tracking.
+- **Communication history** — add customer call summaries and internal notes to an enquiry; stage changes are recorded automatically.
+- **Reports** — stage breakdown, team summary and CSV export of enquiry records.
+- **Settings** — persist workspace identity, sales email and currency preferences in the browser.
 
-All records are local frontend data. No external service or backend is connected.
+## Workflow
+Receive an enquiry → capture customer and requirement details → qualify and progress the opportunity → record communication → schedule the next follow-up → track quotation progress and won/lost outcome.
+
+## Current implementation boundary
+This version is frontend-only. Enquiries, activity history, follow-ups and preferences are stored in the current browser using localStorage. There is no shared database, authentication, live website-form integration, email/WhatsApp integration or automatic reminder service connected yet. Those require confirmed requirements and backend/service integration.
