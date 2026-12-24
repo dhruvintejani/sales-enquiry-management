@@ -15,10 +15,10 @@ The first launch is populated with interconnected fictional data: 36 enquiries a
 
 ## Current modules
 - **Dashboard** — live totals from saved enquiry records, six-month enquiry activity, all opportunity stages and open pipeline value.
-- **Enquiries** — create, edit, view and delete enquiries; search across customer/contact/requirement fields, stage/owner/priority/date filters, sorting and pagination.
+- **Enquiries** — create, edit, view and delete enquiries; search across customer/contact/requirement fields, stage/owner/priority/date filters, editable enquiry dates, sorting and pagination.
 - **Customers** — searchable customer account directory with account-level enquiry totals, active and won counts, value and recent opportunities.
 - **Sales pipeline** — visual opportunity stages with quick stage updates.
-- **Follow-ups** — schedule, assign, edit, reschedule, complete and delete follow-up activities; overdue tracking, customer entry and links to related enquiries.
+- **Follow-ups** — schedule, assign, edit, reschedule, complete and delete follow-up activities; overdue tracking, search and owner/status filters, customer entry and links to related enquiries.
 - **Communication history** — add customer call summaries and internal notes to an enquiry; stage changes are recorded automatically.
 - **Sales team** — add and remove team members, see assigned workload and outcomes, and reassign all owned enquiries and follow-ups before removing an active salesperson.
 - **Reports** — stage and enquiry-source breakdowns, open pipeline and won value, win rate, team summary and CSV export.
