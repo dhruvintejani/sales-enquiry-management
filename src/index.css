@@ -2,3 +2,18 @@
 
 /* Keep keyboard navigation visible across links, controls and custom buttons. */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #315efb;outline-offset:2px}
+
+
+/* Premium in-app dropdowns */
+.premium-select-wrap{position:relative;display:block;width:100%;min-width:0}
+.premium-select-wrap:has(.w-auto){display:inline-block;width:auto;min-width:112px}
+.premium-select{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;border:1px solid #e2e7ee;border-radius:10px;padding:9px 12px;background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%);color:#263247;font-size:12px;font-weight:600;text-align:left;box-shadow:0 1px 2px #15243b08;transition:border-color .18s,box-shadow .18s,background .18s}
+.premium-select:hover{border-color:#b8c6df;background:#fff;box-shadow:0 3px 10px #15243b0d}
+.premium-select[aria-expanded="true"]{border-color:#7895ff;box-shadow:0 0 0 3px #315efb14}
+.premium-select-chevron{flex:none;color:#8490a3;transition:transform .18s}
+.premium-select-menu{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:70;max-height:260px;overflow-y:auto;padding:5px;border:1px solid #e5eaf2;border-radius:12px;background:#fff;box-shadow:0 16px 38px #17203324,0 3px 8px #1720330b;animation:dropdown-in .14s ease-out}
+.premium-select-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:34px;padding:8px 10px;border-radius:8px;text-align:left;color:#526075;font-size:12px;transition:background .14s,color .14s}
+.premium-select-option:hover,.premium-select-option.selected{background:#eef3ff;color:#315efb}
+.premium-select-option.selected{font-weight:700}
+.premium-select-option:disabled{opacity:.45;cursor:not-allowed}
+@keyframes dropdown-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
