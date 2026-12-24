@@ -7,9 +7,84 @@ type Stage='New'|'Contacted'|'Qualified'|'Discussion'|'Quotation Pending'|'Quota
 type Lead={id:string;company:string;contact:string;email:string;phone:string;location:string;product:string;category:string;industry:string;quantity:number;value:number;date:string;owner:string;priority:string;stage:Stage;source:string;notes:string;history?:{id:string;date:string;note:string;by:string}[]};
 type Follow={id:number;title:string;company:string;date:string;time:string;owner:string;done:boolean;enquiryId?:string};
 const stages:Stage[]=['New','Contacted','Qualified','Discussion','Quotation Pending','Quotation Sent','Negotiation','Won','Lost'];
-const team=['Sales Executive 1','Sales Executive 2','Sales Executive 3','Sales Executive 4'];
-const seed:Lead[]=[];
-const initialFollow:Follow[]=[];
+const team=['Aarav Mehta','Rohan Patel','Neha Shah','Kunal Desai','Priya Joshi','Arjun Verma'];
+const dateOffset=(offset:number)=>{const d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const customers=[
+{company:'Shree Industrial Solutions',contact:'Devansh Kulkarni',domain:'shreeindustrial.example',location:'Ahmedabad, Gujarat',industry:'Industrial equipment'},
+{company:'Apex Flow Systems',contact:'Nisha Bhat',domain:'apexflow.example',location:'Pune, Maharashtra',industry:'Water treatment'},
+{company:'Prime Hydraulic Works',contact:'Vikram Sethi',domain:'primehydraulic.example',location:'Vadodara, Gujarat',industry:'Engineering'},
+{company:'Metro Pump Technologies',contact:'Ishita Rao',domain:'metropump.example',location:'Mumbai, Maharashtra',industry:'Infrastructure'},
+{company:'Vertex Engineering Works',contact:'Samar Iyer',domain:'vertexengineering.example',location:'Chennai, Tamil Nadu',industry:'Manufacturing'},
+{company:'Sunrise Process Equipment',contact:'Aditi Menon',domain:'sunriseprocess.example',location:'Kochi, Kerala',industry:'Chemical processing'},
+{company:'National Fluid Systems',contact:'Kabir Malhotra',domain:'nationalfluid.example',location:'New Delhi, Delhi',industry:'Industrial supply'},
+{company:'BluePeak Machinery',contact:'Tara Desai',domain:'bluepeakmachinery.example',location:'Surat, Gujarat',industry:'Textile processing'},
+{company:'Orion Mechanical Systems',contact:'Arnav Ghosh',domain:'orionmechanical.example',location:'Kolkata, West Bengal',industry:'Power generation'},
+{company:'Crestline Industrial Equipments',contact:'Rhea Nair',domain:'crestline.example',location:'Bengaluru, Karnataka',industry:'Industrial automation'},
+{company:'Delta Process Solutions',contact:'Manav Joshi',domain:'deltaprocess.example',location:'Hyderabad, Telangana',industry:'Pharmaceutical processing'},
+{company:'Everflow Pump & Controls',contact:'Sana Qureshi',domain:'everflow.example',location:'Jaipur, Rajasthan',industry:'Water utilities'},
+{company:'Pioneer Fluid Engineering',contact:'Reyansh Shah',domain:'pioneerfluid.example',location:'Indore, Madhya Pradesh',industry:'Food processing'},
+{company:'Trident Water Systems',contact:'Mitali Kulkarni',domain:'tridentwater.example',location:'Nagpur, Maharashtra',industry:'Water treatment'},
+{company:'Summit Industrial Components',contact:'Ayaan Kapoor',domain:'summitcomponents.example',location:'Ludhiana, Punjab',industry:'Industrial components'},
+{company:'Asteron Engineering Co',contact:'Kavya Rao',domain:'asteron.example',location:'Coimbatore, Tamil Nadu',industry:'Textile machinery'},
+{company:'Harborline Pumps',contact:'Zoya Khan',domain:'harborline.example',location:'Visakhapatnam, Andhra Pradesh',industry:'Marine and utilities'},
+{company:'Westbridge Process Systems',contact:'Dhruv Nair',domain:'westbridge.example',location:'Rajkot, Gujarat',industry:'Chemical processing'}
+];
+const enquirySpecs=[
+{customer:0,product:'End-suction centrifugal pump package',category:'Centrifugal Pumps',quantity:8,value:640000,days:2,owner:0,priority:'High',stage:'Negotiation',source:'Website',notes:'Customer requested an energy-efficient package for a facility expansion.'},
+{customer:0,product:'Mechanical seal replacement kits',category:'Spare Parts',quantity:24,value:86400,days:34,owner:0,priority:'Medium',stage:'Won',source:'Existing Customer',notes:'Repeat requirement; delivery schedule confirmed with the purchasing team.'},
+{customer:1,product:'High-pressure multistage pump',category:'High Pressure Pumps',quantity:4,value:520000,days:4,owner:1,priority:'High',stage:'Quotation Sent',source:'Referral',notes:'Technical offer shared; awaiting review of operating head and flow.'},
+{customer:1,product:'Pump control panel with sensors',category:'Pump Accessories',quantity:2,value:178000,days:41,owner:1,priority:'Medium',stage:'Won',source:'Email',notes:'Control panel scope approved and order confirmation received.'},
+{customer:2,product:'Hydraulic power unit',category:'Industrial Pumps',quantity:3,value:735000,days:6,owner:2,priority:'High',stage:'Quotation Pending',source:'Trade Show',notes:'Sizing details received; commercial quotation is being prepared.'},
+{customer:2,product:'Hydraulic hose and fitting set',category:'Spare Parts',quantity:35,value:122500,days:57,owner:2,priority:'Low',stage:'Lost',source:'Cold Call',notes:'Opportunity closed after the customer deferred the maintenance project.'},
+{customer:3,product:'Vertical inline booster pump',category:'Centrifugal Pumps',quantity:6,value:456000,days:8,owner:3,priority:'Medium',stage:'Discussion',source:'Website',notes:'Discussing installation constraints and preferred motor efficiency.'},
+{customer:3,product:'Pump performance assessment',category:'Industrial Pumps',quantity:1,value:68000,days:29,owner:3,priority:'Low',stage:'Contacted',source:'Partner',notes:'Initial conversation completed; awaiting site operating data.'},
+{customer:4,product:'Chemical transfer process pump',category:'Chemical Process Pumps',quantity:5,value:925000,days:10,owner:4,priority:'High',stage:'Qualified',source:'Industry Directory',notes:'Application and material compatibility requirements have been qualified.'},
+{customer:4,product:'Coupling and base-frame assembly',category:'Pump Accessories',quantity:5,value:145000,days:63,owner:4,priority:'Medium',stage:'Won',source:'Referral',notes:'Order accepted following final dimensional confirmation.'},
+{customer:5,product:'Stainless steel process pump',category:'Chemical Process Pumps',quantity:3,value:615000,days:12,owner:5,priority:'High',stage:'Quotation Sent',source:'Website',notes:'Offer submitted with stainless steel wetted-part configuration.'},
+{customer:5,product:'Pump spare parts package',category:'Spare Parts',quantity:18,value:112000,days:48,owner:5,priority:'Medium',stage:'Contacted',source:'Existing Customer',notes:'Parts list received; confirming compatibility with installed equipment.'},
+{customer:6,product:'Split-case water pump',category:'Industrial Pumps',quantity:2,value:890000,days:14,owner:0,priority:'Medium',stage:'Discussion',source:'Event',notes:'Reviewing duty point and foundation requirements with the project team.'},
+{customer:6,product:'Bearing and seal maintenance kit',category:'Spare Parts',quantity:12,value:96000,days:72,owner:0,priority:'Low',stage:'Won',source:'Existing Customer',notes:'Repeat maintenance kit order completed.'},
+{customer:7,product:'Self-priming process pump',category:'Centrifugal Pumps',quantity:7,value:378000,days:16,owner:1,priority:'High',stage:'New',source:'Website',notes:'New enquiry received; technical discovery call is yet to be scheduled.'},
+{customer:7,product:'Motor-pump alignment service kit',category:'Pump Accessories',quantity:4,value:74000,days:39,owner:1,priority:'Low',stage:'Lost',source:'Cold Call',notes:'Customer postponed the requirement beyond the current budget cycle.'},
+{customer:8,product:'Boiler feed multistage pump',category:'High Pressure Pumps',quantity:2,value:1140000,days:18,owner:2,priority:'High',stage:'Negotiation',source:'Referral',notes:'Commercial terms under review after technical acceptance.'},
+{customer:8,product:'Pressure gauge and instrumentation set',category:'Pump Accessories',quantity:10,value:83500,days:81,owner:2,priority:'Medium',stage:'Won',source:'Partner',notes:'Instrumentation supply confirmed.'},
+{customer:9,product:'Variable-speed booster system',category:'Water Treatment Pumps',quantity:3,value:795000,days:20,owner:3,priority:'High',stage:'Quotation Pending',source:'Trade Show',notes:'Preparing a complete system quotation with variable-speed controls.'},
+{customer:9,product:'Mechanical seal cartridge',category:'Spare Parts',quantity:16,value:128000,days:45,owner:3,priority:'Medium',stage:'Qualified',source:'Email',notes:'Equipment model and seal dimensions verified.'},
+{customer:10,product:'Sanitary process pump',category:'Chemical Process Pumps',quantity:4,value:680000,days:22,owner:4,priority:'High',stage:'Quotation Sent',source:'Industry Directory',notes:'Quotation shared with compliance and material documentation.'},
+{customer:10,product:'CIP return pump',category:'Centrifugal Pumps',quantity:2,value:246000,days:67,owner:4,priority:'Medium',stage:'Contacted',source:'Website',notes:'Contact established; waiting for the process line details.'},
+{customer:11,product:'Submersible drainage pump',category:'Industrial Pumps',quantity:9,value:531000,days:24,owner:5,priority:'Medium',stage:'Qualified',source:'Referral',notes:'Duty conditions and discharge pipe size confirmed.'},
+{customer:11,product:'Pump starter panel',category:'Pump Accessories',quantity:3,value:159000,days:52,owner:5,priority:'Low',stage:'Lost',source:'Other',notes:'Project scope changed and the panel requirement was removed.'},
+{customer:12,product:'Food-grade transfer pump',category:'Centrifugal Pumps',quantity:5,value:425000,days:26,owner:0,priority:'High',stage:'New',source:'Event',notes:'New enquiry logged; application details requested.'},
+{customer:12,product:'Lobe pump spare rotor set',category:'Spare Parts',quantity:2,value:188000,days:74,owner:0,priority:'Medium',stage:'Quotation Sent',source:'Existing Customer',notes:'Replacement rotor offer sent for maintenance planning.'},
+{customer:13,product:'RO feed high-pressure pump',category:'Water Treatment Pumps',quantity:2,value:395000,days:28,owner:1,priority:'High',stage:'Discussion',source:'Website',notes:'Reviewing flow requirement and membrane operating pressure.'},
+{customer:13,product:'Dosing pump assembly',category:'Industrial Pumps',quantity:6,value:204000,days:59,owner:1,priority:'Medium',stage:'Won',source:'Referral',notes:'Order confirmation received for the dosing pump assemblies.'},
+{customer:14,product:'Industrial coolant circulation pump',category:'Centrifugal Pumps',quantity:4,value:312000,days:31,owner:2,priority:'Medium',stage:'Contacted',source:'Cold Call',notes:'Introductory discussion held; technical contact identified.'},
+{customer:14,product:'Pump bearing housing',category:'Spare Parts',quantity:8,value:136000,days:86,owner:2,priority:'Low',stage:'Lost',source:'Email',notes:'Customer selected a locally available alternative.'},
+{customer:15,product:'Textile dyeing circulation pump',category:'Industrial Pumps',quantity:5,value:475000,days:36,owner:3,priority:'High',stage:'Negotiation',source:'Trade Show',notes:'Negotiating delivery schedule and commissioning scope.'},
+{customer:15,product:'Centrifugal pump impeller',category:'Spare Parts',quantity:10,value:92000,days:90,owner:3,priority:'Low',stage:'Won',source:'Existing Customer',notes:'Replacement impeller order fulfilled.'},
+{customer:16,product:'Seawater service pump',category:'Industrial Pumps',quantity:3,value:975000,days:43,owner:4,priority:'High',stage:'Quotation Pending',source:'Partner',notes:'Material selection and corrosion resistance details under review.'},
+{customer:16,product:'Marine utility pump spares',category:'Spare Parts',quantity:14,value:168000,days:78,owner:4,priority:'Medium',stage:'Qualified',source:'Referral',notes:'Spare list reviewed and quantities confirmed.'},
+{customer:17,product:'Chemical unloading pump skid',category:'Chemical Process Pumps',quantity:2,value:1380000,days:50,owner:5,priority:'High',stage:'New',source:'Website',notes:'New project enquiry; process data and layout drawings requested.'},
+{customer:17,product:'Magnetic drive process pump',category:'Chemical Process Pumps',quantity:1,value:585000,days:65,owner:5,priority:'Medium',stage:'Quotation Sent',source:'Email',notes:'Technical and commercial proposal submitted for review.'}
+];
+const seed:Lead[]=enquirySpecs.map((spec,i)=>{const customer=customers[spec.customer],id='ENQ-'+(2084-i),date=dateOffset(-spec.days);const stageNote=spec.stage==='Won'?'Opportunity marked as won after customer confirmation.':spec.stage==='Lost'?'Opportunity closed after the customer selected an alternative.':spec.stage==='New'?'Enquiry captured; first contact is pending.':'Customer conversation recorded and requirements reviewed.';return {id,company:customer.company,contact:customer.contact,email:customer.contact.toLowerCase().replace(/\\s+/g,'.')+'@'+customer.domain,phone:'+91 00000 '+String(10001+i),location:customer.location,product:spec.product,category:spec.category,industry:customer.industry,quantity:spec.quantity,value:spec.value,date,owner:team[spec.owner],priority:spec.priority,stage:spec.stage as Stage,source:spec.source,notes:spec.notes,history:[{id:id+'-ACT-1',date:new Date(date+'T09:15:00').toISOString(),note:'Enquiry received via '+spec.source+'.',by:'Workspace'},{id:id+'-ACT-2',date:new Date(dateOffset(-Math.max(0,spec.days-2))+'T11:30:00').toISOString(),note:stageNote,by:team[spec.owner]}]}}); 
+const followSpecs=[
+{lead:0,title:'Confirm operating flow and head requirement',offset:0,time:'10:30',done:false},
+{lead:2,title:'Review submitted technical and commercial offer',offset:1,time:'14:00',done:false},
+{lead:4,title:'Share completed quotation with customer',offset:0,time:'12:00',done:false},
+{lead:6,title:'Arrange process application discussion',offset:-1,time:'15:30',done:false},
+{lead:8,title:'Confirm material compatibility details',offset:2,time:'11:00',done:false},
+{lead:10,title:'Follow up on quotation review',offset:-3,time:'16:00',done:false},
+{lead:14,title:'Schedule first technical discovery call',offset:1,time:'10:00',done:false},
+{lead:16,title:'Discuss commercial terms and delivery plan',offset:3,time:'13:30',done:false},
+{lead:18,title:'Check status of system quotation',offset:-2,time:'11:30',done:false},
+{lead:20,title:'Confirm documentation requirements',offset:-8,time:'10:30',done:true},
+{lead:26,title:'Record customer feedback on pump selection',offset:-5,time:'14:30',done:true},
+{lead:34,title:'Request process data and layout drawings',offset:2,time:'15:00',done:false},
+{lead:35,title:'Check proposal review status',offset:-1,time:'12:30',done:false},
+{lead:1,title:'Confirm repeat spare-parts delivery',offset:-12,time:'09:30',done:true}
+];
+const initialFollow:Follow[]=followSpecs.map((f,i)=>{const lead=seed[f.lead];return {id:i+1,title:f.title,company:lead.company,date:dateOffset(f.offset),time:f.time,owner:lead.owner,done:f.done,enquiryId:lead.id}});
 const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const money=(n:number)=>{const currency=localStorage.getItem('sw-v2-currency')||'INR';if(currency==='INR')return n>=100000?'₹'+(n/100000).toFixed(1)+'L':'₹'+n.toLocaleString('en-IN');return new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:0}).format(n)};
 const tone=(s:string)=>s==='Won'?'bg-emerald-50 text-emerald-700':s==='Lost'?'bg-rose-50 text-rose-700':s==='New'?'bg-blue-50 text-blue-700':s==='Negotiation'||s==='Quotation Sent'?'bg-violet-50 text-violet-700':'bg-amber-50 text-amber-700';
