@@ -10,6 +10,9 @@ npm run dev
 
 Create a production build with `npm run build`.
 
+## Included sample workspace
+The first launch is populated with interconnected fictional data: 36 enquiries across 18 fictional industrial businesses, six fictional sales-team members, 14 linked follow-up activities and activity histories. Contact emails use the reserved `.example` domain and phone values are deliberately invalid placeholders. The data is generated relative to the current date and is intended for demonstration and testing only. It contains no real customer records.
+
 ## Current modules
 - **Dashboard** — live totals from saved enquiry records, six-month enquiry activity, all opportunity stages and open pipeline value.
 - **Enquiries** — create, edit, view and delete enquiries; search across customer/contact/requirement fields, stage/owner/priority/date filters, sorting and pagination.
