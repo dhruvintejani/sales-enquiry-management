@@ -15,10 +15,10 @@ Create a production build with `npm run build`.
 - **Enquiries** — create, edit, view and delete enquiries; search across customer/contact/requirement fields, stage/owner/priority/date filters, sorting and pagination.
 - **Customers** — searchable customer account directory with account-level enquiry totals, active and won counts, value and recent opportunities.
 - **Sales pipeline** — visual opportunity stages with quick stage updates.
-- **Follow-ups** — schedule, assign, edit, reschedule, complete and delete follow-up activities; overdue tracking and links to related enquiries.
+- **Follow-ups** — schedule, assign, edit, reschedule, complete and delete follow-up activities; overdue tracking, customer entry and links to related enquiries.
 - **Communication history** — add customer call summaries and internal notes to an enquiry; stage changes are recorded automatically.
 - **Reports** — stage and enquiry-source breakdowns, open pipeline and won value, win rate, salesperson summary and CSV export.
-- **Settings** — persist workspace identity, sales email and currency preferences; export and restore workspace records using a JSON backup.
+- **Settings** — persist workspace identity, sales email and currency preferences; manage sales team members, and export/restore enquiries, follow-ups, team and workspace preferences using a versioned JSON backup.
 
 ## Workflow
 Receive an enquiry → capture customer and requirement details → qualify and progress the opportunity → record communication → schedule the next follow-up → track quotation progress and won/lost outcome.
