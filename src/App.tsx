@@ -116,7 +116,7 @@ const options=React.Children.toArray(children).filter((child):child is React.Rea
 const selected=options.find(option=>option.value===String(value));
 useEffect(()=>{
 if(!open)return;
-const place=()=>{const rect=trigger.current?.getBoundingClientRect();if(!rect)return;const spaceBelow=window.innerHeight-rect.bottom-12,spaceAbove=rect.top-12,openAbove=spaceBelow<Math.min(260,options.length*40+12)&&spaceAbove>spaceBelow;const maxHeight=Math.max(120,Math.min(260,(openAbove?spaceAbove:spaceBelow)-8));setMenuStyle({position:'fixed',left:Math.max(8,Math.min(rect.left,window.innerWidth-rect.width-8)),width:rect.width,top:openAbove?'auto':rect.bottom+7,bottom:openAbove:window.innerHeight-rect.top+7,maxHeight,zIndex:99999})};
+const place=()=>{const rect=trigger.current?.getBoundingClientRect();if(!rect)return;const spaceBelow=window.innerHeight-rect.bottom-12,spaceAbove=rect.top-12,openAbove=spaceBelow<Math.min(260,options.length*40+12)&&spaceAbove>spaceBelow;const maxHeight=Math.max(120,Math.min(260,(openAbove?spaceAbove:spaceBelow)-8));setMenuStyle({position:'fixed',left:Math.max(8,Math.min(rect.left,window.innerWidth-rect.width-8)),width:rect.width,top:openAbove?'auto':rect.bottom+7,bottom:openAbove?window.innerHeight-rect.top+7:'auto',maxHeight,zIndex:99999})};
 place();
 const outside=(event:MouseEvent)=>{const target=event.target as Node;if(root.current&&!root.current.contains(target)&&menu.current&&!menu.current.contains(target))setOpen(false)};
 const key=(event:KeyboardEvent)=>{if(event.key==='Escape')setOpen(false)};
