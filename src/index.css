@@ -23,3 +23,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .btn:not(:disabled):active{transform:translateY(0) scale(.985);box-shadow:0 1px 3px #17203312}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .clear-filters-button{min-height:40px;padding-inline:12px;letter-spacing:.01em}
+
+
+/* Masonry pipeline: keep each stage intact while packing columns without grid-row gaps. */
+.pipeline-masonry{column-count:1;column-gap:12px;width:100%;height:auto;min-height:0}
+.pipeline-stage{display:inline-block;vertical-align:top;width:100%;break-inside:avoid;page-break-inside:avoid;margin:0 0 12px}
+@media (min-width:640px){.pipeline-masonry{column-count:2}}
+@media (min-width:1280px){.pipeline-masonry{column-count:3}}
+
+/* Clear filters has a distinct, responsive hover and pressed state. */
+.clear-filters-button{position:relative;overflow:hidden;border-color:#d9e2f1;background:linear-gradient(180deg,#fff 0%,#f7f9ff 100%);color:#42516a;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease,color .2s ease}
+.clear-filters-button:hover{transform:translateY(-2px);border-color:#9bb3ff;background:linear-gradient(135deg,#eef3ff 0%,#f8faff 100%);color:#315efb;box-shadow:0 8px 18px #315efb20,0 2px 5px #1720330b}
+.clear-filters-button:active{transform:translateY(0) scale(.98);box-shadow:0 2px 5px #315efb18}
+.clear-filters-button:focus-visible{outline:3px solid #315efb;outline-offset:2px}
