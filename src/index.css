@@ -17,3 +17,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .premium-select-option.selected{font-weight:700}
 .premium-select-option:disabled{opacity:.45;cursor:not-allowed}
 @keyframes dropdown-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Consistent interactive feedback for workspace controls */
+.btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 5px 14px #17203314}
+.btn:not(:disabled):active{transform:translateY(0) scale(.985);box-shadow:0 1px 3px #17203312}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.clear-filters-button{min-height:40px;padding-inline:12px;letter-spacing:.01em}
