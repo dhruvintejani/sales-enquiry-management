@@ -36,3 +36,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .clear-filters-button:hover{transform:translateY(-2px);border-color:#9bb3ff;background:linear-gradient(135deg,#eef3ff 0%,#f8faff 100%);color:#315efb;box-shadow:0 8px 18px #315efb20,0 2px 5px #1720330b}
 .clear-filters-button:active{transform:translateY(0) scale(.98);box-shadow:0 2px 5px #315efb18}
 .clear-filters-button:focus-visible{outline:3px solid #315efb;outline-offset:2px}
+
+
+/* Dropdowns are portaled to the document layer so cards never cover their options. */
+.premium-select-menu-portal{position:fixed;z-index:99999;right:auto;overflow-y:auto;overscroll-behavior:contain;isolation:isolate}
