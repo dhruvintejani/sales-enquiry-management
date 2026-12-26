@@ -46,3 +46,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .mobile-form-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);overflow-y:auto;overscroll-behavior:contain}
 .mobile-form-dialog{position:relative;width:min(100%,640px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;background:#fff;box-shadow:0 24px 70px rgba(15,23,42,.24);border:1px solid rgba(226,232,240,.9);border-radius:18px;margin:auto}
 @media(max-width:639px){.mobile-form-overlay{align-items:flex-end;padding:10px}.mobile-form-dialog{width:100%;max-height:calc(100dvh - 20px);border-radius:20px 20px 14px 14px;padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+
+
+/* Follow-up dialog fits narrow phones and tablet widths without horizontal scrolling. */
+.followup-form-dialog{width:min(100%,680px);min-width:0;box-sizing:border-box}
+.followup-form-grid{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+.followup-form-grid>label{min-width:0;max-width:100%;overflow:hidden}
+.followup-form-grid .field,.followup-form-grid input,.followup-form-grid .premium-select-wrap,.followup-form-grid .premium-select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.followup-form-grid .premium-select-wrap{display:block}
+.followup-form-grid .premium-select{overflow:hidden}
+.followup-form-grid .premium-select>span:first-child{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.premium-select-menu-portal{z-index:100010!important;max-width:calc(100vw - 16px);box-sizing:border-box}
+.premium-select-option>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:640px){.followup-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.followup-form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:639px){.followup-form-dialog{padding:16px!important}.followup-form-dialog .flex.flex-wrap.justify-end{display:grid;grid-template-columns:1fr 1fr}.followup-form-dialog .flex.flex-wrap.justify-end>.btn{width:100%;justify-content:center}}
